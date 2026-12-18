@@ -1,10 +1,13 @@
 // 7 OASES, 1 MIRAGE — Mirage Caravan Duel.
-// Entry for best-card-game-20261218-0000: cross 7 oases against the Mirage
-// Sultan. His intent card is face-up; pick your card AND your caravan lane,
-// read the exact duel math, then commit. Sun > Dune > Well > Sun, keyword
-// effects (SCORCH/SHADE/SIP) resolve in code, three different suits in a row
-// pays the Caravan Bounty +7, a full thirst meter strikes for -6 life, and
-// winning an oasis drafts 1 of 3 rule-changing boons. Game in game/index.html
+// Entry for best-card-game-20261218-0000: cross 7 oases against 3 Sultans.
+// Each round the Sultan commits one intent per lane (Sun Road / Dune Pass /
+// Well Trail); allocate 1 card to each lane and all 3 resolve at once, with
+// the named combo read across lanes. The Vizier and the Night Sultan veil
+// one lane and read your last suit (+2), but the written tell never lies.
+// Sun > Dune > Well > Sun, Night > Sun, keyword effects (SCORCH/SHADE/SIP/
+// VEIL) resolve per lane, three suits across lanes pays the Caravan Bounty
+// +7, losing 2+ lanes raises thirst and a full meter strikes for -6 life,
+// and winning an oasis drafts 1 of 3 rule-changing boons. Game in game/index.html
 // (plain static files, offline, no network). This program hands the entry in:
 // copies game/ and screenshots/ to /output and writes /output/dossier.json
 // with the vendored make.fun library. Serve locally: node serve.ts
