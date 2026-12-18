@@ -3,7 +3,8 @@
 // Each round the Sultan commits one intent per lane (Sun Road / Dune Pass /
 // Well Trail); allocate 1 card to each lane and all 3 resolve at once, with
 // the named combo read across lanes. The Vizier and the Night Sultan veil
-// one lane and read your last suit (+2), but the written tell never lies.
+// one lane and read your last suit (+2), but the written tell never lies —
+// and Mirage Forecast pays bounty (3, then 4) to narrow that tell to the exact value.
 // Sun > Dune > Well > Sun, Night > Sun, keyword effects (SCORCH/SHADE/SIP/
 // VEIL) resolve per lane, three suits across lanes pays the Caravan Bounty
 // +7, losing 2+ lanes raises thirst and a full meter strikes for -6 life,
