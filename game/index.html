@@ -8,78 +8,89 @@ body{font-family:Georgia,'Times New Roman',serif;background:#1a0f2e;color:#fff7e
 .bigsun{position:absolute;left:540px;top:96px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#ffb703 62%,rgba(255,183,3,0) 72%)}
 .dunes{position:absolute;left:0;bottom:0;width:1280px;height:330px}
 .palm{position:absolute;font-size:120px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));line-height:1}
-.hud{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:14px;padding:8px 18px;background:linear-gradient(rgba(20,8,40,.88),rgba(20,8,40,.55));z-index:5}
+.hud{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:12px;padding:8px 18px;background:linear-gradient(rgba(20,8,40,.88),rgba(20,8,40,.55));z-index:5}
 .logo{flex:none;font-size:23px;font-weight:bold;letter-spacing:2px;color:#ffd166;text-shadow:0 2px 0 #7a2d5e}
 .logo small{display:block;font-size:11px;letter-spacing:4px;color:#ffe8b3}
-.pill{background:rgba(255,247,224,.14);border:1.5px solid rgba(255,209,102,.65);border-radius:20px;padding:5px 13px;font-size:16px;font-weight:bold;white-space:nowrap}
+.pill{background:rgba(255,247,224,.14);border:1.5px solid rgba(255,209,102,.65);border-radius:20px;padding:5px 12px;font-size:15.5px;font-weight:bold;white-space:nowrap}
 .pill b{color:#ffd166}
 .hearts{color:#ff5d73;letter-spacing:2px}
-.map{position:absolute;top:72px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:0;z-index:4}
-.stop{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f1e4,#1b9aaa 70%);border:3px solid #fff3b0;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.map{position:absolute;top:68px;left:0;right:0;display:flex;justify-content:center;align-items:flex-start;z-index:4}
+.stopwrap{width:86px;text-align:center}
+.stop{width:44px;height:44px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f1e4,#1b9aaa 70%);border:3px solid #fff3b0;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .stop.done{background:radial-gradient(circle at 35% 35%,#ffe8b3,#e2703a 75%)}
 .stop.now{outline:4px solid #ffd166;transform:scale(1.18)}
-.stop.mirage{background:radial-gradient(circle at 35% 35%,#e0aaff,#5a189a 75%);border-color:#e0aaff}
-.trail{width:52px;border-top:4px dotted rgba(255,243,176,.85)}
-.rival{position:absolute;top:128px;left:36px;width:250px;z-index:4;text-align:center}
-.rival .face{font-size:104px;line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
-.rival .name{font-size:21px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000}
-.rival .intent{background:rgba(26,15,46,.85);border:2px solid #e0aaff;border-radius:12px;padding:7px 9px;font-size:15px;margin-top:6px}
+.stop.boss{background:radial-gradient(circle at 35% 35%,#e0aaff,#5a189a 75%);border-color:#e0aaff}
+.stopname{font-size:10.5px;font-weight:bold;color:#fff3b0;text-shadow:0 1px 3px #000;margin-top:2px;line-height:1.15}
+.trail{width:26px;border-top:4px dotted rgba(255,243,176,.85);margin-top:22px}
+.rival{position:absolute;top:158px;left:36px;width:250px;z-index:4;text-align:center}
+.rival .face{font-size:96px;line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.rival .name{font-size:20px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000}
+.rival .intent{background:rgba(26,15,46,.85);border:2px solid #e0aaff;border-radius:12px;padding:7px 9px;font-size:14.5px;margin-top:6px;line-height:1.35}
 .rival .intent b{color:#e0aaff}
 .hand{position:absolute;display:flex;gap:12px;z-index:4}
-#enemyHand{top:132px;left:372px}
+#enemyHand{top:158px;left:372px}
 #playerHand{bottom:118px;left:262px}
 .card{width:118px;height:164px;border-radius:14px;padding:9px 10px;position:relative;cursor:pointer;border:3px solid #fff3b0;box-shadow:0 8px 16px rgba(0,0,0,.45);transition:transform .15s;color:#2b1450}
 .card:hover{transform:translateY(-8px)}
 .card.sel{transform:translateY(-20px);outline:5px solid #ffd166}
 .card .val{display:inline-block;font-size:40px;font-weight:bold;line-height:1;vertical-align:middle}
-.card .suit{display:inline-block;font-size:28px;line-height:1;margin-left:7px;vertical-align:middle}
-.card .cname{font-size:14px;font-weight:bold;margin-top:9px;line-height:1.2}
+.card .suit{display:inline-block;font-size:26px;line-height:1;margin-left:5px;vertical-align:middle}
+.card .cicon{position:absolute;top:6px;right:8px;font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.card .cname{font-size:14px;font-weight:bold;margin-top:10px;line-height:1.2;max-width:86px}
 .card .kw{position:absolute;left:8px;right:8px;bottom:8px;font-size:11.5px;font-weight:bold;background:rgba(43,20,80,.85);color:#ffe8b3;border-radius:7px;padding:4px 6px;line-height:1.25}
 .card.sun{background:linear-gradient(160deg,#fff3b0,#ffb703)}
 .card.dune{background:linear-gradient(160deg,#ffe0b5,#e2703a)}
 .card.well{background:linear-gradient(160deg,#caf0f8,#1b9aaa)}
+.card.night{background:linear-gradient(160deg,#3a0ca3,#10002b);color:#e0aaff}
 .card.enemy{width:104px;height:146px;cursor:default}
 .card.enemy .val{font-size:34px}
-.card.enemy .suit{font-size:24px;margin-left:5px}
-.card.enemy .cname{font-size:13px;margin-top:6px}
+.card.enemy .suit{font-size:22px;margin-left:4px}
+.card.enemy .cicon{font-size:25px}
+.card.enemy .cname{font-size:13px;margin-top:7px}
 .card.enemy .kw{font-size:10.5px;padding:3px 5px;line-height:1.2}
 .card.enemy:hover{transform:none}
-.card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#5a189a;color:#fff;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 9px;border-radius:10px;white-space:nowrap}
-.lanes{position:absolute;bottom:118px;right:26px;width:212px;z-index:4;display:flex;flex-direction:column;gap:9px}
-.lane{background:rgba(26,15,46,.88);border:2.5px solid rgba(255,243,176,.5);border-radius:13px;padding:8px 12px;cursor:pointer;font-size:15px}
-.lane b{font-size:17px;color:#ffd166}
+.card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#5a189a;color:#fff;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 9px;border-radius:10px;white-space:nowrap;z-index:2}
+.lanes{position:absolute;bottom:110px;right:26px;width:216px;z-index:4;display:flex;flex-direction:column;gap:7px}
+.lane{background:rgba(26,15,46,.88);border:2.5px solid rgba(255,243,176,.5);border-radius:13px;padding:6px 11px;cursor:pointer;font-size:14px;min-height:52px}
+.lane b{font-size:16.5px;color:#ffd166}
 .lane.sel{border-color:#ffd166;background:rgba(90,24,154,.9);box-shadow:0 0 0 3px rgba(255,209,102,.5)}
 .lane .bonus{color:#b8f1e4;font-weight:bold}
-.panel{position:absolute;left:262px;bottom:14px;width:700px;z-index:5;background:rgba(20,8,40,.92);border:2px solid #ffd166;border-radius:15px;padding:10px 16px;display:flex;align-items:center;gap:16px}
-#preview{flex:1;font-size:16.5px;line-height:1.4}
+.lane .staged{margin-top:4px;display:flex;flex-direction:column;gap:3px}
+.chip{background:#ffd166;color:#2b1450;font-weight:bold;font-size:13px;border-radius:8px;padding:2px 8px}
+.lanehint{font-size:11.5px;color:#ffe8b3;text-shadow:0 1px 3px #000;text-align:center}
+.panel{position:absolute;left:262px;bottom:14px;width:700px;z-index:5;background:rgba(20,8,40,.92);border:2px solid #ffd166;border-radius:15px;padding:10px 16px;display:flex;align-items:center;gap:12px}
+#preview{flex:1;font-size:16px;line-height:1.4}
 #preview b{color:#ffd166}
 #preview .win{color:#8affc1;font-weight:bold}#preview .lose{color:#ff8fa3;font-weight:bold}
-button{font-family:inherit;font-size:19px;font-weight:bold;background:linear-gradient(#ffd166,#e2703a);color:#2b1450;border:none;border-radius:13px;padding:13px 24px;cursor:pointer;box-shadow:0 5px 0 #7a2d5e}
+#preview .comboName{color:#8affc1;font-weight:bold}
+button{font-family:inherit;font-size:18px;font-weight:bold;background:linear-gradient(#ffd166,#e2703a);color:#2b1450;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;box-shadow:0 5px 0 #7a2d5e;white-space:nowrap}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
-.thirst{position:absolute;top:128px;right:26px;width:212px;z-index:4;background:rgba(26,15,46,.88);border:2px solid #ff8fa3;border-radius:14px;padding:10px 13px;font-size:15px}
-.thirst b{color:#ff8fa3;font-size:17px}
-.drops{font-size:30px;letter-spacing:6px}
-.combo{margin-top:8px;border-top:1px dashed rgba(255,243,176,.5);padding-top:8px}
-.combo b{color:#ffd166}
-.suits3{font-size:24px;letter-spacing:5px}
-.ledger{position:absolute;left:36px;bottom:14px;width:240px;z-index:4;background:rgba(20,8,40,.88);border:1.5px solid rgba(255,243,176,.55);border-radius:13px;padding:9px 12px;font-size:13.5px;line-height:1.5}
+button.ghost{background:rgba(255,247,224,.16);color:#ffe8b3;box-shadow:none;border:1.5px solid rgba(255,209,102,.65);font-size:15px;padding:12px 13px}
+.thirst{position:absolute;top:144px;right:26px;width:216px;z-index:4;background:rgba(26,15,46,.88);border:2px solid #ff8fa3;border-radius:14px;padding:8px 12px;font-size:13.5px;line-height:1.3}
+.thirst b{color:#ff8fa3;font-size:16.5px}
+.drops{font-size:22px;letter-spacing:6px}
+.comboBox{margin-top:6px;border-top:1px dashed rgba(255,243,176,.5);padding-top:6px;font-size:12.5px}
+.comboBox b{color:#ffd166}
+.ledger{position:absolute;left:36px;bottom:14px;width:240px;z-index:4;background:rgba(20,8,40,.88);border:1.5px solid rgba(255,243,176,.55);border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.5}
 .ledger b{color:#ffd166}
-.overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(16,6,38,.9);text-align:center;padding:30px}
-.overlay h1{font-size:76px;letter-spacing:4px;color:#ffd166;text-shadow:0 4px 0 #7a2d5e,0 8px 22px rgba(0,0,0,.6)}
-.overlay h2{font-size:26px;letter-spacing:8px;color:#fff3b0;margin:6px 0 14px}
-.overlay p{font-size:19px;max-width:860px;line-height:1.5;text-shadow:0 2px 4px #000;background:rgba(26,15,46,.88);border:1.5px solid rgba(255,209,102,.55);border-radius:14px;padding:12px 20px}
-.boons{display:flex;gap:16px;margin-top:20px}
-.boon{width:252px;background:rgba(26,15,46,.94);border:3px solid #ffd166;border-radius:16px;padding:16px;cursor:pointer;font-size:16px;line-height:1.45}
+.overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(16,6,38,.9);text-align:center;padding:26px}
+.overlay h1{font-size:72px;letter-spacing:4px;color:#ffd166;text-shadow:0 4px 0 #7a2d5e,0 8px 22px rgba(0,0,0,.6)}
+.overlay h2{font-size:25px;letter-spacing:8px;color:#fff3b0;margin:6px 0 12px}
+.overlay p{font-size:18px;max-width:920px;line-height:1.45;text-shadow:0 2px 4px #000;background:rgba(26,15,46,.88);border:1.5px solid rgba(255,209,102,.55);border-radius:14px;padding:11px 18px}
+.boons{display:flex;gap:14px;margin-top:16px}
+.boon{width:252px;background:rgba(26,15,46,.94);border:3px solid #ffd166;border-radius:16px;padding:14px;cursor:pointer;font-size:15.5px;line-height:1.4}
 .boon:hover{transform:translateY(-5px)}
-.boon .ic{font-size:46px}.boon b{color:#ffd166;font-size:19px}
+.boon .ic{font-size:42px}.boon b{color:#ffd166;font-size:18px}
+.sultans{display:flex;gap:14px;margin-top:14px}
+.sultanCard{width:272px;background:rgba(26,15,46,.94);border:2.5px solid #e0aaff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4}
+.sultanCard .ic{font-size:40px}.sultanCard b{color:#e0aaff;font-size:17px}
 .receipts{display:flex;gap:22px;margin-top:16px}
 .receipt{width:360px;background:#fff7e0;color:#2b1450;border-radius:8px;padding:18px 20px;text-align:left;font-size:16.5px;line-height:1.65;box-shadow:0 12px 26px rgba(0,0,0,.5)}
 .receipt h3{font-size:24px;text-align:center;letter-spacing:2px}
 .receipt .row{display:flex;justify-content:space-between;border-bottom:1px dashed #c9a86a}
 .receipt .total{font-weight:bold;font-size:19px;border-bottom:none}
-.big{font-size:30px}
 .hidden{display:none!important}
-#toast{position:absolute;top:300px;left:0;right:0;z-index:8;text-align:center;font-size:52px;font-weight:bold;color:#ffd166;text-shadow:0 3px 0 #7a2d5e,0 8px 24px rgba(0,0,0,.7);pointer-events:none}
+#toast{position:absolute;top:318px;left:0;right:0;z-index:8;text-align:center;font-size:50px;font-weight:bold;color:#ffd166;text-shadow:0 3px 0 #7a2d5e,0 8px 24px rgba(0,0,0,.7);pointer-events:none}
 </style></head><body>
 <div id="stage">
   <div class="bigsun"></div>
@@ -98,15 +109,15 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
     <div class="pill">⚔️ Round <b id="hRound">4</b></div>
     <div class="pill">🪙 Bounty <b id="hCoins">26</b></div>
     <div class="pill">You <span class="hearts" id="hYou">♥♥♥♥♥♥♥♥</span> <b id="hYouN">8</b></div>
-    <div class="pill">Sultan <span class="hearts" id="hSul">♥♥♥♥♥♥</span> <b id="hSulN">6</b></div>
-    <div class="pill">☀ Sun &gt; ▲ Dune &gt; 💧 Well &gt; ☀</div>
+    <div class="pill"><span id="hSulName">Sultan</span> <span class="hearts" id="hSul">♥♥♥♥♥♥</span> <b id="hSulN">6</b></div>
+    <div class="pill">☀&gt;▲&gt;💧&gt;☀ · 🌙&gt;☀</div>
   </div>
 
   <div class="map" id="map"></div>
 
   <div class="rival">
-    <div class="face">🧞</div>
-    <div class="name">THE MIRAGE SULTAN</div>
+    <div class="face" id="rivalFace">🧞</div>
+    <div class="name" id="rivalName">THE MIRAGE SULTAN</div>
     <div class="intent" id="intent">Intent: <b>face-up card marked ⚔ INTENT</b></div>
   </div>
 
@@ -117,8 +128,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
     <b>💧 THIRST METER <span id="thirstN">2/3</span></b>
     <div class="drops" id="drops">🟦🟦⬜</div>
     <div>Full meter = mirage strikes <b>−6 ♥</b> and resets. Lose a round: +1 thirst.</div>
-    <div class="combo"><b>🐫 CARAVAN BOUNTY +7 🪙</b><br>Play 3 different suits in a row.
-      <div class="suits3" id="comboSuits">☀ ▲ ?</div><span id="comboNote">One more suit pays +7!</span></div>
+    <div class="comboBox"><b>✨ NAMED COMBOS</b><div id="comboBoxBody">Pair = TWIN PALMS +2 · 3 suits = CARAVAN BOUNTY +7 🪙 · 3 of a suit = TRIPLE MIRAGE +5.</div></div>
   </div>
 
   <div class="lanes" id="lanes"></div>
@@ -127,7 +137,8 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
 
   <div class="panel">
     <div id="preview"></div>
-    <button id="commit">PLAY CARD ▶</button>
+    <button class="ghost" id="clearBtn">CLEAR</button>
+    <button id="commit">PLAY STACK ▶</button>
   </div>
   <div id="toast"></div>
   <div class="overlay hidden" id="overlay"></div>
@@ -135,113 +146,195 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
 
 <script>
 "use strict";
-const SUITS={sun:{icon:"☀",label:"Sun",beats:"dune"},dune:{icon:"▲",label:"Dune",beats:"well"},well:{icon:"💧",label:"Well",beats:"sun"}};
+const SUITS={sun:{icon:"☀",label:"Sun",beats:["dune"]},dune:{icon:"▲",label:"Dune",beats:["well"]},
+ well:{icon:"💧",label:"Well",beats:["sun","night"]},night:{icon:"🌙",label:"Night",beats:["sun"]}};
 const NAMES={sun:["Dawn Herald","Solar Falcon","Ember Vizier","Noon Tyrant","Gilded Scorpion","Amber Prophet","Blaze Caravaneer","Sun's Herald","Kiln Dancer","Radiant Jackal","Solstice King","Flare Nomad"],
 dune:["Sand Viper","Buried Sphinx","Dune Reaver","Glass Mirage","Cinder Dervish","Tomb Cartographer","Sirocco Thief","Obsidian Camel","Ashen Oracle","Ridge Ambusher","Salt Wanderer","Ember Jackal"],
-well:["Oasis Keeper","Moonlit Cupbearer","Palm Shade","Hidden Spring","Rain Caller","Cistern Sage","Lotus Ferryman","Dew Collector","Mirage Breaker","Well Diver","Fig Gardener","Tide Merchant"]};
-const KW={sun:{k:"SCORCH",t:"SCORCH: win by 3+ → +3 🪙"},dune:{k:"SHADE",t:"SHADE: lose by ≤2 → no thirst"},well:{k:"SIP",t:"SIP: win → heal 2 ♥"}};
+well:["Oasis Keeper","Moonlit Cupbearer","Palm Shade","Hidden Spring","Rain Caller","Cistern Sage","Lotus Ferryman","Dew Collector","Mirage Breaker","Well Diver","Fig Gardener","Tide Merchant"],
+night:["Moon Thief","Star Cartographer","Night Bazaar Keeper","Eclipse Vizier","Comet Rider","Midnight Cupbearer","Umbral Jackal","Veiled Oracle"]};
+const ICONS={Herald:"📯",Falcon:"🦅",Vizier:"👑",Tyrant:"👑",Scorpion:"🦂",Prophet:"🔮",Caravaneer:"🐫",Dancer:"💃",Jackal:"🐺",King:"👑",Nomad:"🧕",
+Viper:"🐍",Sphinx:"🦁",Reaver:"⚔️",Mirage:"🪞",Dervish:"🌀",Cartographer:"🗺️",Thief:"🥷",Camel:"🐫",Oracle:"🔮",Ambusher:"🏹",Wanderer:"🧭",
+Keeper:"🗝️",Cupbearer:"🏺",Shade:"🌴",Spring:"⛲",Caller:"🌧️",Sage:"🧙",Ferryman:"⛵",Collector:"💧",Breaker:"💥",Diver:"🤿",Gardener:"🌿",Merchant:"⚖️",
+Moon:"🌙",Star:"⭐",Bazaar:"🏮",Eclipse:"🌑",Comet:"☄️",Midnight:"🕛",Umbral:"🌚",Veiled:"🧕"};
+const KW={sun:{k:"SCORCH",t:"SCORCH: win by 3+ → +3 🪙"},dune:{k:"SHADE",t:"SHADE: lose by ≤2 → no thirst"},
+ well:{k:"SIP",t:"SIP: win → heal 2 ♥"},night:{k:"VEIL",t:"VEIL: lose by ≤3 → no thirst"}};
 const LANES=[
- {id:"sunroad",name:"☀ Sun Road",bonus:"+2 power to ☀ Sun cards",apply:(c)=>c.suit==="sun"?2:0},
- {id:"dunepass",name:"▲ Dune Pass",bonus:"+2 power to ▲ Dune cards",apply:(c)=>c.suit==="dune"?2:0},
- {id:"welltrail",name:"💧 Well Trail",bonus:"+2 power to 💧 Well cards, heal 1 ♥ on win",apply:(c)=>c.suit==="well"?2:0}];
+ {id:"sunroad",name:"☀ Sun Road",suit:"sun",bonus:"+2 power per ☀ Sun card staged"},
+ {id:"dunepass",name:"▲ Dune Pass",suit:"dune",bonus:"+2 power per ▲ Dune card staged"},
+ {id:"welltrail",name:"💧 Well Trail",suit:"well",bonus:"+2 per 💧 Well card, heal 1 ♥ on win"}];
+const OASIS_NAMES=["Palm Gate","Salt Well","Glass Dunes","Vizier's Rest","Ember Ford","Night Bazaar","Mirage Throne"];
+const SULTANS=[
+ {face:"🧞",name:"THE MIRAGE SULTAN",short:"Sultan",oases:"Oases 1–3",bonus:0,
+  rule:"Intent = his highest card, face-up.",
+  pick:e=>e.reduce((a,c)=>c.val>a.val?c:a,e[0])},
+ {face:"🦂",name:"VIZIER OF GLASS",short:"Vizier",oases:"Oases 4–5",bonus:3,
+  rule:"Intent = his LOWEST card, but glass cuts: +3 power to his intent.",
+  pick:e=>e.reduce((a,c)=>c.val<a.val?c:a,e[0])},
+ {face:"🌙",name:"THE NIGHT SULTAN",short:"Night Sultan",oases:"Oases 6–7",bonus:0,
+  rule:"Intent = his highest 🌙 Night card (else highest). Night beats Sun.",
+  pick:e=>{const n=e.filter(c=>c.suit==="night");const pool=n.length?n:e;
+    return pool.reduce((a,c)=>c.val>a.val?c:a,pool[0])}}];
 const BOONS=[
  {ic:"🐫",name:"Twin Camels",t:"Draw +1 card every round (hand of 6)."},
  {ic:"🏺",name:"Bottomless Skin",t:"Thirst meter needs 4 drops instead of 3."},
- {ic:"🪙",name:"Golden Saddle",t:"Every round win pays +3 extra 🪙."}];
+ {ic:"🪙",name:"Golden Saddle",t:"Every round win pays +3 extra 🪙."},
+ {ic:"🛤️",name:"Dune Boots",t:"Lane bonus rises from +2 to +3 per matching card."},
+ {ic:"🦂",name:"Scorpion Charm",t:"SCORCH triggers on a win by 2+ instead of 3+."},
+ {ic:"🌿",name:"Fig Basket",t:"SIP heals 3 ♥ instead of 2 on a win."},
+ {ic:"🪞",name:"Mirage Lens",t:"Every round win deals +1 extra damage to the Sultan."}];
 let seed=7; const q=new URLSearchParams(location.search); if(q.get("seed"))seed=+q.get("seed");
 function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
-function mkCard(suit,val){return{suit,val,name:NAMES[suit][(val*3+Math.floor(rnd()*3))%12],kw:KW[suit].k}}
-function deck(){const d=[];for(const s of Object.keys(SUITS))for(let v=2;v<=11;v++)d.push(mkCard(s,v));
+function mkCard(suit,val){return{suit,val,name:NAMES[suit][(val*3+Math.floor(rnd()*3))%NAMES[suit].length],kw:KW[suit].k}}
+function cardIcon(c){for(const w of c.name.split(/[\s']+/))if(ICONS[w])return ICONS[w];return SUITS[c.suit].icon}
+function deck(){const d=[];for(const s of["sun","dune","well"])for(let v=2;v<=11;v++)d.push(mkCard(s,v));
+ for(let v=3;v<=10;v++)d.push(mkCard("night",v));
  for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 
 const S={oasis:1,round:1,coins:0,you:12,sul:10,thirst:0,thirstMax:3,hand:[],enemy:[],intent:null,
- sel:0,lane:0,lastSuits:[],boons:[],ledger:[],over:false,handSize:5,winBonus:0};
+ sel:0,lane:0,staged:[],boons:[],draft:[],ledger:[],over:false,handSize:5,winBonus:0,
+ laneAmt:2,scorchAt:3,sipAmt:2,dmgBonus:0};
 let D=deck(), ED=deck();
+function sultan(){return SULTANS[S.oasis<=3?0:S.oasis<=5?1:2]}
 function draw(){while(S.hand.length<S.handSize)S.hand.push(D.pop()||mkCard("sun",5));
  while(S.enemy.length<4)S.enemy.push(ED.pop()||mkCard("dune",6));
- // Sultan intent: he commits his highest card (any suit) — shown face-up, really played.
- S.intent=S.enemy.reduce((a,c)=>c.val>a.val?c:a,S.enemy[0]);}
-function suitBonus(a,b){return SUITS[a.suit].beats===b.suit?3:0}
-function duelMath(card,laneIdx){
- const lane=LANES[laneIdx], lp=lane.apply(card), sb=suitBonus(card,S.intent), eb=suitBonus(S.intent,card);
- const mine=card.val+lp+sb, theirs=S.intent.val+eb;
- const suits=[...S.lastSuits,card.suit].slice(-3);
- const combo=suits.length===3&&new Set(suits).size===3;
- return{lane,lp,sb,eb,mine,theirs,combo,margin:mine-theirs};}
+ S.intent=sultan().pick(S.enemy);}
+function suitBonus(a,b){return SUITS[a.suit].beats.includes(b.suit)?3:0}
+function combosOf(cards){
+ const out=[],suits=cards.map(c=>c.suit),uniq=[...new Set(suits)];
+ if(cards.length===2&&uniq.length===1)out.push({name:"TWIN PALMS",power:2,coins:0,t:"+2 power"});
+ if(cards.length===2&&uniq.length===2){
+   const key=suits.slice().sort().join("+");
+   const named={"dune+sun":"SOLAR RIDGE","dune+well":"OASIS CROSSING","sun+well":"STEAM MIRAGE"};
+   if(suits.includes("night"))out.push({name:"MOONLIT PACT",power:3,coins:0,t:"+3 power"});
+   else out.push({name:named[key]||"CARAVAN PAIR",power:2,coins:0,t:"+2 power"});}
+ if(cards.length===3&&uniq.length===1)out.push({name:"TRIPLE MIRAGE",power:5,coins:0,t:"+5 power"});
+ if(cards.length===3&&uniq.length===3)out.push({name:"CARAVAN BOUNTY",power:0,coins:7,t:"+7 🪙 on commit"});
+ const vals=cards.map(c=>c.val).slice().sort((a,b)=>a-b);
+ if(cards.length===3&&vals[1]===vals[0]+1&&vals[2]===vals[1]+1)
+   out.push({name:"RISING DUNES",power:3,coins:0,t:"+3 power"});
+ return out;}
+function stackCards(){return S.staged.length?S.staged:(S.hand[S.sel]?[S.hand[S.sel]]:[])}
+function duelMath(cards,laneIdx){
+ const lane=LANES[laneIdx];
+ const base=cards.reduce((a,c)=>a+c.val,0);
+ const lp=cards.filter(c=>c.suit===lane.suit).length*S.laneAmt;
+ const sb=cards.length?suitBonus(cards[0],S.intent):0;
+ const eb=suitBonus(S.intent,cards[0]||S.intent);
+ const combos=combosOf(cards);
+ const cp=combos.reduce((a,c)=>a+c.power,0);
+ const mine=base+lp+sb+cp, theirs=S.intent.val+eb+sultan().bonus;
+ return{lane,base,lp,sb,eb,combos,cp,mine,theirs,margin:mine-theirs,
+   pay:base+S.winBonus,dmg:Math.ceil(Math.max(0,mine-theirs)/2)+1+S.dmgBonus};}
 function cardHTML(c,cls,tag){return `<div class="card ${c.suit} ${cls||""}">${tag?`<div class="tag">${tag}</div>`:""}
+ <div class="cicon">${cardIcon(c)}</div>
  <div class="val">${c.val}</div><div class="suit">${SUITS[c.suit].icon}</div>
  <div class="cname">${c.name}</div><div class="kw">${KW[c.suit].t}</div></div>`}
 function hearts(n){return "♥".repeat(Math.max(0,Math.min(12,n)))}
 function render(){
- document.getElementById("hOasis").textContent=S.oasis+" / 7";
+ const sul=sultan();
+ document.getElementById("hOasis").textContent=S.oasis+" / 7 · "+OASIS_NAMES[S.oasis-1];
  document.getElementById("hRound").textContent=S.round;
  document.getElementById("hCoins").textContent=S.coins;
  document.getElementById("hYou").textContent=hearts(S.you);document.getElementById("hYouN").textContent=S.you;
+ document.getElementById("hSulName").textContent=sul.short;
  document.getElementById("hSul").textContent=hearts(S.sul);document.getElementById("hSulN").textContent=S.sul;
- document.getElementById("map").innerHTML=[1,2,3,4,5,6,7].map(i=>
-  `${i>1?'<div class="trail"></div>':""}<div class="stop ${i<S.oasis?"done":i===S.oasis?"now":""} ${i===7?"mirage":""}">${i===7?"🧞":"🌴"}</div>`).join("");
+ document.getElementById("rivalFace").textContent=sul.face;
+ document.getElementById("rivalName").textContent=sul.name;
+ document.getElementById("map").innerHTML=OASIS_NAMES.map((n,i)=>{
+  const boss=i===2?0:i===4?1:i===6?2:-1;
+  return `${i>0?'<div class="trail"></div>':""}<div class="stopwrap">
+   <div class="stop ${i+1<S.oasis?"done":i+1===S.oasis?"now":""} ${boss>=0?"boss":""}">${boss>=0?SULTANS[boss].face:"🌴"}</div>
+   <div class="stopname">${i+1}. ${n}</div></div>`}).join("");
  document.getElementById("enemyHand").innerHTML=S.enemy.map(c=>
   cardHTML(c,"enemy",c===S.intent?"⚔ INTENT":"")).join("");
- const weakSuit=Object.keys(SUITS).find(s=>SUITS[s].beats===S.intent.suit);
+ const weak=Object.keys(SUITS).filter(s=>SUITS[s].beats.includes(S.intent.suit));
  document.getElementById("intent").innerHTML=
-  `Intent: <b>plays ${SUITS[S.intent.suit].icon}${S.intent.val} ${S.intent.name}</b> (his highest card, face-up)<br>`+
-  `Weakness: ${SUITS[weakSuit].icon} ${SUITS[weakSuit].label} beats ${SUITS[S.intent.suit].icon} ${SUITS[S.intent.suit].label} (+3 suit) · ${KW[weakSuit].t}`;
+  `${sul.rule}<br>Intent: <b>plays ${SUITS[S.intent.suit].icon}${S.intent.val} ${S.intent.name}</b>`+
+  `${sul.bonus?` <b>+${sul.bonus} glass</b>`:""}<br>Weakness: ${weak.map(s=>SUITS[s].icon+" "+SUITS[s].label).join(" / ")} (+3 suit as lead card)`;
  document.getElementById("playerHand").innerHTML=S.hand.map((c,i)=>
-  `<div onclick="pick(${i})">${cardHTML(c,i===S.sel?"sel":"",i===S.sel?"YOUR PLAY":"")}</div>`).join("");
+  `<div onclick="pick(${i})">${cardHTML(c,i===S.sel?"sel":"",i===S.sel?"SELECTED":"")}</div>`).join("");
  document.getElementById("lanes").innerHTML=LANES.map((l,i)=>
-  `<div class="lane ${i===S.lane?"sel":""}" onclick="pickLane(${i})"><b>${l.name}</b><br><span class="bonus">${l.bonus}</span></div>`).join("");
+  `<div class="lane ${i===S.lane?"sel":""}" onclick="stageInLane(${i})"><b>${l.name}</b> <span class="bonus">${l.bonus.replace("+2","+"+S.laneAmt)}</span>
+   ${i===S.lane&&S.staged.length?`<div class="staged">${S.staged.map((c,j)=>
+     `<span class="chip" onclick="event.stopPropagation();unstage(${j})">${SUITS[c.suit].icon}${c.val} ${cardIcon(c)} ${c.name} ✕</span>`).join("")}</div>`:""}
+  </div>`).join("")+
+  `<div class="lanehint">Click a card, then a lane to stage it — stack 2–3 cards in one lane, then PLAY STACK.</div>`;
  document.getElementById("thirstN").textContent=S.thirst+"/"+S.thirstMax;
  document.getElementById("drops").textContent="🟦".repeat(S.thirst)+"⬜".repeat(Math.max(0,S.thirstMax-S.thirst));
- const cs=[...S.lastSuits];while(cs.length<2)cs.push(null);
- document.getElementById("comboSuits").textContent=cs.slice(-2).map(s=>s?SUITS[s].icon:"?").join(" ")+" ?";
- const need=["sun","dune","well"].filter(s=>!S.lastSuits.slice(-2).includes(s));
- document.getElementById("comboNote").textContent=S.lastSuits.length>=2&&need.length===1?
-  `Play ${SUITS[need[0]].icon} ${SUITS[need[0]].label} now → +7 🪙!`:"3 different suits in a row pays +7 🪙.";
+ const cards=stackCards(),combos=combosOf(cards);
+ document.getElementById("comboBoxBody").innerHTML=combos.length?
+   combos.map(c=>`<b>${c.name}</b> ${c.t}`).join("<br>")+"<br>"+
+   (S.staged.length?"Staged stack combo — preview below shows the exact math.":"Stage this card with a partner to arm a combo.")
+   :"Pair = TWIN PALMS +2 · 3 suits = CARAVAN BOUNTY +7 🪙 · 3 of a suit = TRIPLE MIRAGE +5.";
  document.getElementById("ledgerBody").innerHTML=S.ledger.slice(-3).join("<br>")||"The caravan sets out…";
  preview();}
 function preview(){
- const c=S.hand[S.sel];if(!c)return;const m=duelMath(c,S.lane);
+ const cards=stackCards();if(!cards.length||!S.intent)return;
+ const m=duelMath(cards,S.lane);
  const verdict=m.margin>0?`<span class="win">WIN by ${m.margin}</span>`:m.margin<0?`<span class="lose">LOSE by ${-m.margin}</span>`:`<span class="win">DRAW</span>`;
+ const stack=cards.map(c=>`${SUITS[c.suit].icon}${c.val}`).join("+");
  document.getElementById("preview").innerHTML=
-  `<b>${SUITS[c.suit].icon}${c.val} ${c.name}</b> via <b>${m.lane.name}</b>: ${c.val}${m.lp?` +${m.lp} lane`:""}${m.sb?` +${m.sb} suit`:""} = <b>${m.mine}</b>
-   vs Sultan <b>${SUITS[S.intent.suit].icon}${S.intent.val}</b>${m.eb?` +${m.eb} suit`:""} = <b>${m.theirs}</b> → ${verdict}
-   ${m.combo?` · <b>🐫 CARAVAN BOUNTY +7 🪙</b>`:""}${c.kw==="SCORCH"&&m.margin>=3?` · <b>SCORCH +3 🪙</b>`:""}`;}
+  `<b>${stack}</b> via <b>${m.lane.name}</b>: ${m.base}${m.lp?` +${m.lp} lane`:""}${m.sb?` +${m.sb} suit`:""}${m.cp?` +${m.cp} combo`:""} = <b>${m.mine}</b>
+   vs ${sultan().short} <b>${SUITS[S.intent.suit].icon}${S.intent.val}</b>${m.eb?` +${m.eb} suit`:""}${sultan().bonus?` +${sultan().bonus} glass`:""} = <b>${m.theirs}</b> → ${verdict}
+   ${m.combos.map(c=>` · <span class="comboName">✨ ${c.name} ${c.t}</span>`).join("")}
+   ${m.margin>0?` · pays <b>${m.pay} 🪙</b>, ${sultan().short} −${m.dmg} ♥`:""}
+   ${S.staged.length?"":" · <i>click a lane to stage, stack 2–3</i>"}`;}
 function pick(i){S.sel=i;render()}
-function pickLane(i){S.lane=i;render()}
+function stageInLane(i){
+ S.lane=i;
+ if(S.staged.length<3&&S.hand.length){
+   const c=S.hand.splice(Math.min(S.sel,S.hand.length-1),1)[0];
+   S.staged.push(c);S.sel=0;}
+ render();}
+function unstage(j){S.hand.push(S.staged.splice(j,1)[0]);render()}
+function clearStaged(){while(S.staged.length)S.hand.push(S.staged.pop());S.sel=0;render()}
 function toast(t){const e=document.getElementById("toast");e.textContent=t;setTimeout(()=>e.textContent="",1600)}
 function commit(){
- if(S.over)return;const c=S.hand[S.sel],m=duelMath(c,S.lane);let notes=[];
- if(m.margin>0){const pay=c.val+S.winBonus;S.coins+=pay;S.sul-=Math.ceil(m.margin/2)+1;
-   notes.push(`win +${pay} 🪙, Sultan −${Math.ceil(m.margin/2)+1} ♥`);
-   if(c.kw==="SCORCH"&&m.margin>=3){S.coins+=3;notes.push("SCORCH +3 🪙")}
-   if(c.kw==="SIP"){S.you=Math.min(14,S.you+2);notes.push("SIP heal 2 ♥")}
-   if(m.lane.id==="welltrail"&&c.suit==="well"){S.you=Math.min(14,S.you+1);notes.push("Well Trail heal 1 ♥")}}
+ if(S.over)return;const cards=stackCards().slice();if(!cards.length)return;
+ const m=duelMath(cards,S.lane);let notes=[];
+ const kws=[...new Set(cards.map(c=>c.kw))];
+ if(m.margin>0){S.coins+=m.pay;S.sul-=m.dmg;
+   notes.push(`win +${m.pay} 🪙, ${sultan().short} −${m.dmg} ♥`);
+   if(kws.includes("SCORCH")&&m.margin>=S.scorchAt){S.coins+=3;notes.push("SCORCH +3 🪙")}
+   if(kws.includes("SIP")){S.you=Math.min(14,S.you+S.sipAmt);notes.push(`SIP heal ${S.sipAmt} ♥`)}
+   if(m.lane.id==="welltrail"&&cards.some(c=>c.suit==="well")){S.you=Math.min(14,S.you+1);notes.push("Well Trail heal 1 ♥")}}
  else if(m.margin<0){S.you-=Math.ceil(-m.margin/2)+1;notes.push(`lose −${Math.ceil(-m.margin/2)+1} ♥`);
-   if(c.kw==="SHADE"&&-m.margin<=2)notes.push("SHADE: no thirst");
+   if((kws.includes("SHADE")&&-m.margin<=2)||(kws.includes("VEIL")&&-m.margin<=3))notes.push("SHADE/VEIL: no thirst");
    else{S.thirst++;notes.push("thirst +1");
      if(S.thirst>=S.thirstMax){S.you-=6;S.thirst=0;notes.push("🌵 MIRAGE STRIKE −6 ♥!");toast("🌵 MIRAGE STRIKE −6 ♥")}}}
  else notes.push("draw — no thirst, no pay");
- if(m.combo){S.coins+=7;notes.push("🐫 CARAVAN BOUNTY +7 🪙");toast("🐫 CARAVAN BOUNTY +7 🪙")}
- S.lastSuits.push(c.suit);
- S.ledger.push(`R${S.round} ${SUITS[c.suit].icon}${c.val}${m.lp?"+"+m.lp+" lane":""} ${m.mine}–${m.theirs} vs ${SUITS[S.intent.suit].icon}${S.intent.val}: ${notes.join(", ")}`);
- S.hand.splice(S.sel,1);S.enemy.splice(S.enemy.indexOf(S.intent),1);S.sel=0;S.round++;
+ for(const c of m.combos){if(c.coins){S.coins+=c.coins;notes.push(`✨ ${c.name} +${c.coins} 🪙`);toast(`✨ ${c.name} +${c.coins} 🪙`)}
+   else notes.push(`✨ ${c.name} ${c.t}`)}
+ S.ledger.push(`R${S.round} ${cards.map(c=>SUITS[c.suit].icon+c.val).join("+")}${m.lp?"+"+m.lp+" lane":""} ${m.mine}–${m.theirs} vs ${SUITS[S.intent.suit].icon}${S.intent.val}: ${notes.join(", ")}`);
+ if(!S.staged.length)S.hand.splice(S.sel,1);
+ S.staged=[];S.enemy.splice(S.enemy.indexOf(S.intent),1);S.sel=0;S.round++;
  if(S.you<=0)return endGame(false);
  if(S.sul<=0)return oasisWon();
  draw();render();}
 function oasisWon(){
  if(S.oasis>=7)return endGame(true);
+ const pool=BOONS.filter(b=>!S.boons.includes(b.name));
+ const shuffled=pool.slice();
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ S.draft=shuffled.slice(0,3);
  const ov=document.getElementById("overlay");ov.classList.remove("hidden");
- ov.innerHTML=`<h1 style="font-size:54px">🌴 OASIS ${S.oasis} TAKEN!</h1>
-  <p>The Sultan's mirage dissolves. Choose one boon — it really changes the rules — then ride to oasis ${S.oasis+1} of 7. Bounty so far: <b>${S.coins} 🪙</b></p>
-  <div class="boons">${BOONS.map((b,i)=>`<div class="boon" onclick="takeBoon(${i})"><div class="ic">${b.ic}</div><b>${b.name}</b><br>${b.t}</div>`).join("")}</div>`;}
-function takeBoon(i){const b=BOONS[i];S.boons.push(b.name);
- if(i===0)S.handSize=6; if(i===1)S.thirstMax=4; if(i===2)S.winBonus=3;
- S.oasis++;S.sul=8+S.oasis*2;S.you=Math.min(14,S.you+3);S.thirst=0;S.round=1;
+ ov.innerHTML=`<h1 style="font-size:52px">🌴 OASIS ${S.oasis} TAKEN — ${OASIS_NAMES[S.oasis-1].toUpperCase()}!</h1>
+  <p>${sultan().name} dissolves into hot air. Draft 1 of 3 boons from the pool of ${BOONS.length} — each really changes the rules — then ride to ${OASIS_NAMES[S.oasis]} (oasis ${S.oasis+1} of 7). Bounty so far: <b>${S.coins} 🪙</b></p>
+  <div class="boons">${S.draft.map((b,i)=>`<div class="boon" onclick="takeBoon(${i})"><div class="ic">${b.ic}</div><b>${b.name}</b><br>${b.t}</div>`).join("")}</div>`;}
+function takeBoon(i){const b=S.draft[i];S.boons.push(b.name);
+ if(b.name==="Twin Camels")S.handSize=6;
+ if(b.name==="Bottomless Skin")S.thirstMax=4;
+ if(b.name==="Golden Saddle")S.winBonus=3;
+ if(b.name==="Dune Boots")S.laneAmt=3;
+ if(b.name==="Scorpion Charm")S.scorchAt=2;
+ if(b.name==="Fig Basket")S.sipAmt=3;
+ if(b.name==="Mirage Lens")S.dmgBonus=1;
+ S.oasis++;S.sul=8+S.oasis*2;S.you=Math.min(14,S.you+3);S.thirst=0;S.round=1;S.staged=[];
  document.getElementById("overlay").classList.add("hidden");draw();render();
- toast(`🌴 Oasis ${S.oasis} — ${b.name}!`)}
+ toast(`🌴 ${OASIS_NAMES[S.oasis-1]} — ${b.name}!`)}
 function endGame(won){S.over=true;const ov=document.getElementById("overlay");ov.classList.remove("hidden");
- ov.innerHTML=`<h1 style="font-size:60px">${won?"🏆 THE MIRAGE BREAKS!":"🌵 LOST IN THE DUNES"}</h1>
- <p>${won?"All 7 oases watered, the Sultan unmasked as hot air.":"The thirst meter filled one time too many."}</p>
+ ov.innerHTML=`<h1 style="font-size:58px">${won?"🏆 THE MIRAGE BREAKS!":"🌵 LOST IN THE DUNES"}</h1>
+ <p>${won?"All 7 oases watered, the Night Sultan unmasked as hot air.":"The thirst meter filled one time too many."}</p>
  <div class="receipts"><div class="receipt"><h3>🐫 CARAVAN RECEIPT</h3>
  <div class="row"><span>Oases taken</span><span>${won?7:S.oasis-1} / 7</span></div>
  <div class="row"><span>Bounty banked</span><span>${S.coins} 🪙</span></div>
@@ -249,13 +342,15 @@ function endGame(won){S.over=true;const ov=document.getElementById("overlay");ov
  <div class="row total"><span>Final score</span><span>${S.coins+(won?70:0)} 🪙</span></div></div></div>
  <p style="margin-top:18px"><button onclick="location.reload()">RIDE AGAIN ▶</button></p>`}
 document.getElementById("commit").onclick=commit;
+document.getElementById("clearBtn").onclick=clearStaged;
 addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="6")pick(Math.min(S.hand.length-1,+e.key-1));
- if(e.key==="q")pickLane(0);if(e.key==="w")pickLane(1);if(e.key==="e")pickLane(2);
+ if(e.key==="q")stageInLane(0);if(e.key==="w")stageInLane(1);if(e.key==="e")stageInLane(2);
+ if(e.key==="c")clearStaged();
  if(e.key==="Enter")commit()});
 
 /* ---- deterministic screenshot states (?shot=crisis|title|combo|receipt) ---- */
 function shotState(kind){
- S.oasis=3;S.round=4;S.coins=26;S.you=8;S.sul=6;S.thirst=2;S.lastSuits=["sun","dune"];
+ S.oasis=3;S.round=4;S.coins=26;S.you=8;S.sul=6;S.thirst=2;S.staged=[];
  S.hand=[mkCard("well",9),mkCard("sun",10),mkCard("dune",7),mkCard("well",5),mkCard("sun",6)];
  S.enemy=[mkCard("sun",11),mkCard("dune",8),mkCard("well",7),mkCard("sun",4)];
  S.intent=S.enemy[0];S.sel=0;S.lane=2;
@@ -266,23 +361,28 @@ function shotState(kind){
  S.ledger=["R1 💧5+2 lane 10–6 vs ☀6: win +5 🪙, Sultan −3 ♥, SIP heal 2 ♥, Well Trail heal 1 ♥",
   "R2 ▲6 6–11 vs ☀8: lose −4 ♥, thirst +1",
   "R3 ☀9+2 lane 14–7 vs ▲7: win +9 🪙, Sultan −5 ♥, SCORCH +3 🪙"];
+ if(kind==="crisis"){ // two cards staged in the Well Trail lane, combo preview live:
+   // 💧9+▲7 base 16 +2 lane (one 💧) +3 suit (lead 💧 beats ☀) +2 OASIS CROSSING = 23 vs ☀11.
+   S.staged=[S.hand[0],S.hand[2]];
+   S.hand=[S.hand[1],S.hand[3],S.hand[4]];S.sel=0;}
  if(kind==="combo"){ // state AFTER commit() of R4 + draw() refill, not half-committed:
-   // 💧9+2 lane +3 suit = 14–11 vs ☀11, margin 3 → pay 9, Sultan 6−3=3, SIP+Well Trail heal 8+3=11,
-   // coins 26+9 win +7 bounty = 42; played cards leave both hands, decks refill, new intent = highest.
-   S.coins=42;S.sul=3;S.you=11;S.round=5;S.lastSuits=["sun","dune","well"];
+   // staged 💧5+☀4+▲3 base 12 +2 lane +3 suit = 17–11 vs ☀11, margin 6 → pay 12,
+   // Sultan 6−4=2, SIP+Well Trail heal 8+3=11, coins 26+12 win +7 CARAVAN BOUNTY = 45;
+   // played stack leaves the hand, decks refill, new intent = highest.
+   S.coins=45;S.sul=2;S.you=11;S.round=5;
    S.hand=[mkCard("sun",10),mkCard("dune",7),mkCard("well",5),mkCard("sun",6),mkCard("dune",9)];
    S.enemy=[mkCard("dune",8),mkCard("well",7),mkCard("sun",4),mkCard("sun",9)];
    S.hand[0].name="Sun's Herald";S.hand[1].name="Ember Jackal";S.hand[2].name="Oasis Keeper";S.hand[3].name="Blaze Caravaneer";S.hand[4].name="Salt Wanderer";
    S.enemy[0].name="Sand Viper";S.enemy[1].name="Fig Gardener";S.enemy[2].name="Flare Nomad";S.enemy[3].name="Solstice King";
    S.intent=S.enemy[3];S.sel=2;S.lane=2;
-   document.getElementById("toast").textContent="🐫 CARAVAN BOUNTY +7 🪙";
-   S.ledger.push("R4 💧9+2 lane 14–11 vs ☀11: win +9 🪙, Sultan −3 ♥, SIP heal 2 ♥, Well Trail heal 1 ♥, CARAVAN BOUNTY +7 🪙");}
+   document.getElementById("toast").textContent="✨ CARAVAN BOUNTY +7 🪙";
+   S.ledger.push("R4 💧5+☀4+▲3+2 lane 17–11 vs ☀11: win +12 🪙, Sultan −4 ♥, SIP heal 2 ♥, Well Trail heal 1 ♥, ✨ CARAVAN BOUNTY +7 🪙");}
  render();
  if(kind==="title"){const ov=document.getElementById("overlay");ov.classList.remove("hidden");
   ov.innerHTML=`<h1>7 OASES, 1 MIRAGE</h1><h2>MIRAGE CARAVAN DUEL</h2>
-  <p>Cross 7 oases. Each round the Mirage Sultan shows his intent card face-up — pick your card <b>and</b> your caravan lane, read the exact duel math, then commit. ☀ Sun &gt; ▲ Dune &gt; 💧 Well &gt; ☀. Three different suits in a row pays the Caravan Bounty <b>+7 🪙</b>. Let the thirst meter fill and the mirage strikes <b>−6 ♥</b>.</p>
-  <div class="boons">${BOONS.map(b=>`<div class="boon"><div class="ic">${b.ic}</div><b>${b.name}</b><br>${b.t}</div>`).join("")}</div>
-  <p style="margin-top:16px;font-size:16px">Win an oasis, draft 1 of 3 boons. Keys: 1–5 card · Q/W/E lane · Enter play.</p>
+  <p>Cross 7 named oases against <b>3 different Sultans</b>. Stage <b>2–3 cards in one lane</b>, read the exact duel math and the <b>named combo</b> in the preview, then commit. ☀ Sun &gt; ▲ Dune &gt; 💧 Well &gt; ☀, and 🌙 Night &gt; ☀. Full thirst meter = mirage strike <b>−6 ♥</b>.</p>
+  <div class="sultans">${SULTANS.map(s=>`<div class="sultanCard"><div class="ic">${s.face}</div><b>${s.name}</b><br>${s.oases} — ${s.rule}</div>`).join("")}</div>
+  <p style="margin-top:14px;font-size:16px">Win an oasis, draft 1 of 3 boons from a pool of ${BOONS.length}: ${BOONS.map(b=>b.ic+" "+b.name).join(" · ")}.<br>Keys: 1–5 card · Q/W/E stage in lane · C clear · Enter play stack.</p>
   <p style="margin-top:12px"><button onclick="document.getElementById('overlay').classList.add('hidden')">START THE CROSSING ▶</button></p>`;}
  if(kind==="receipt"){const ov=document.getElementById("overlay");ov.classList.remove("hidden");
   ov.innerHTML=`<h1 style="font-size:50px">🏆 THE MIRAGE BREAKS!</h1>
@@ -305,6 +405,6 @@ const shot=q.get("shot");
 if(shot)shotState(shot);else{draw();render();
  const ov=document.getElementById("overlay");ov.classList.remove("hidden");
  ov.innerHTML=`<h1>7 OASES, 1 MIRAGE</h1><h2>MIRAGE CARAVAN DUEL</h2>
- <p>Cross 7 oases against the Mirage Sultan. His intent card is face-up: pick your card and lane, read the exact math, commit. ☀ &gt; ▲ &gt; 💧 &gt; ☀. Three suits in a row = Caravan Bounty +7 🪙. Full thirst meter = mirage strike −6 ♥.</p>
+ <p>Cross 7 named oases against 3 different Sultans — the Mirage Sultan, the Vizier of Glass, the Night Sultan. His intent card is face-up: stage 2–3 cards in one lane, read the exact math and named combo, commit. ☀ &gt; ▲ &gt; 💧 &gt; ☀ · 🌙 &gt; ☀. Full thirst meter = mirage strike −6 ♥.</p>
  <p style="margin-top:16px"><button onclick="document.getElementById('overlay').classList.add('hidden')">START THE CROSSING ▶</button></p>`;}
 </script></body></html>
