@@ -31,14 +31,18 @@ body{font-family:Georgia,'Times New Roman',serif;background:#1a0f2e;color:#fff7e
 .card{width:118px;height:164px;border-radius:14px;padding:9px 10px;position:relative;cursor:pointer;border:3px solid #fff3b0;box-shadow:0 8px 16px rgba(0,0,0,.45);transition:transform .15s;color:#2b1450}
 .card:hover{transform:translateY(-8px)}
 .card.sel{transform:translateY(-20px);outline:5px solid #ffd166}
-.card .val{font-size:40px;font-weight:bold;line-height:1}
-.card .suit{font-size:30px;line-height:1}
-.card .cname{font-size:13.5px;font-weight:bold;margin-top:5px;line-height:1.15}
+.card .val{display:inline-block;font-size:40px;font-weight:bold;line-height:1;vertical-align:middle}
+.card .suit{display:inline-block;font-size:28px;line-height:1;margin-left:7px;vertical-align:middle}
+.card .cname{font-size:14px;font-weight:bold;margin-top:9px;line-height:1.2}
 .card .kw{position:absolute;left:8px;right:8px;bottom:8px;font-size:11.5px;font-weight:bold;background:rgba(43,20,80,.85);color:#ffe8b3;border-radius:7px;padding:4px 6px;line-height:1.25}
 .card.sun{background:linear-gradient(160deg,#fff3b0,#ffb703)}
 .card.dune{background:linear-gradient(160deg,#ffe0b5,#e2703a)}
 .card.well{background:linear-gradient(160deg,#caf0f8,#1b9aaa)}
 .card.enemy{width:104px;height:146px;cursor:default}
+.card.enemy .val{font-size:34px}
+.card.enemy .suit{font-size:24px;margin-left:5px}
+.card.enemy .cname{font-size:13px;margin-top:6px}
+.card.enemy .kw{font-size:10.5px;padding:3px 5px;line-height:1.2}
 .card.enemy:hover{transform:none}
 .card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#5a189a;color:#fff;font-size:11px;font-weight:bold;letter-spacing:1px;padding:2px 9px;border-radius:10px;white-space:nowrap}
 .lanes{position:absolute;bottom:118px;right:26px;width:212px;z-index:4;display:flex;flex-direction:column;gap:9px}
@@ -60,10 +64,10 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
 .suits3{font-size:24px;letter-spacing:5px}
 .ledger{position:absolute;left:36px;bottom:14px;width:240px;z-index:4;background:rgba(20,8,40,.88);border:1.5px solid rgba(255,243,176,.55);border-radius:13px;padding:9px 12px;font-size:13.5px;line-height:1.5}
 .ledger b{color:#ffd166}
-.overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,8,46,.55);text-align:center;padding:30px}
+.overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(16,6,38,.9);text-align:center;padding:30px}
 .overlay h1{font-size:76px;letter-spacing:4px;color:#ffd166;text-shadow:0 4px 0 #7a2d5e,0 8px 22px rgba(0,0,0,.6)}
 .overlay h2{font-size:26px;letter-spacing:8px;color:#fff3b0;margin:6px 0 14px}
-.overlay p{font-size:19px;max-width:820px;line-height:1.5;text-shadow:0 2px 4px #000}
+.overlay p{font-size:19px;max-width:860px;line-height:1.5;text-shadow:0 2px 4px #000;background:rgba(26,15,46,.88);border:1.5px solid rgba(255,209,102,.55);border-radius:14px;padding:12px 20px}
 .boons{display:flex;gap:16px;margin-top:20px}
 .boon{width:252px;background:rgba(26,15,46,.94);border:3px solid #ffd166;border-radius:16px;padding:16px;cursor:pointer;font-size:16px;line-height:1.45}
 .boon:hover{transform:translateY(-5px)}
