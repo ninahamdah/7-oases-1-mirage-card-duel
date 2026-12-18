@@ -62,11 +62,13 @@ body{font-family:Georgia,'Times New Roman',serif;background:#1a0f2e;color:#fff7e
 .lanecol .card.staged .kw{font-size:10.5px;bottom:6px;left:6px;right:6px;line-height:1.15}
 .lanemath{font-size:12.5px;font-weight:bold;margin-top:4px;min-height:30px;line-height:1.3}
 .lanemath .win{color:#8affc1}.lanemath .lose{color:#ff8fa3}.lanemath .gamble{color:#ffd166}
-.hand{position:absolute;display:flex;gap:10px;z-index:4;bottom:90px;left:340px}
+.hand{position:absolute;display:flex;gap:10px;z-index:4;bottom:104px;left:340px}
 #playerHand .card{width:92px;height:108px;padding:7px 8px}
 #playerHand .card .val{font-size:26px}#playerHand .card .suit{font-size:19px}#playerHand .card .cicon{font-size:26px;top:6px;right:7px}
-#playerHand .card .cname{font-size:11.5px;margin-top:4px;max-width:74px;line-height:1.15}
-#playerHand .card .kw{font-size:9.5px;padding:3px 5px;bottom:6px;left:6px;right:6px;line-height:1.15}
+#playerHand .card .cname{font-size:10.5px;margin-top:3px;max-width:76px;line-height:1.12}
+#playerHand .card .kw{font-size:9px;padding:3px 5px;bottom:5px;left:6px;right:6px;line-height:1.12}
+#forecastBtn{width:100%;margin-top:8px;font-size:14.5px;padding:11px 8px;border-color:#e0aaff;color:#e0aaff;background:rgba(90,24,154,.85)}
+#forecastBtn:disabled{opacity:.45;cursor:default}
 .panel{position:absolute;left:278px;bottom:8px;width:736px;z-index:5;background:rgba(20,8,40,.94);border:2px solid #ffd166;border-radius:15px;padding:7px 16px;display:flex;align-items:center;gap:12px}
 #preview{flex:1;font-size:15px;line-height:1.35}
 #preview b{color:#ffd166}
@@ -134,6 +136,7 @@ button.ghost{background:rgba(255,247,224,.16);color:#ffe8b3;box-shadow:none;bord
     <div class="face" id="rivalFace">🦂</div>
     <div class="name" id="rivalName">VIZIER OF GLASS</div>
     <div class="intent" id="intent"></div>
+    <button class="ghost" id="forecastBtn">🔮 FORECAST</button>
   </div>
 
   <div class="lanes" id="lanes"></div>
@@ -201,14 +204,32 @@ function deck(){const d=[];for(const s of["sun","dune","well"])for(let v=2;v<=11
 
 const S={oasis:1,round:1,coins:0,you:12,sul:10,thirst:0,thirstMax:3,hand:[],intents:[null,null,null],
  veiled:-1,readLane:-1,lastSuit:null,sel:0,staged:[null,null,null],boons:[],draft:[],ledger:[],
- lastResult:[null,null,null],over:false,handSize:5,winBonus:0,laneAmt:2,scorchAt:3,sipAmt:2,dmgBonus:0};
+ lastResult:[null,null,null],over:false,handSize:5,winBonus:0,laneAmt:2,scorchAt:3,sipAmt:2,dmgBonus:0,forecast:0,forecastSpend:0};
 let D=deck(), ED=deck();
 function sultan(){return SULTANS[S.oasis<=3?0:S.oasis<=5?1:2]}
+const FORECAST_COSTS=[3,4]; // Mirage Forecast I narrows the veiled tell, II pins the exact value
+function tellRange(c,level){const spread=level>=2?0:level===1?1:2;
+ return spread===0?`exactly ${c.val}`:`${Math.max(2,c.val-spread)}–${Math.min(11,c.val+spread)}`;}
 function tellFor(c){const others=Object.keys(SUITS).filter(s=>s!==c.suit);
  const decoy=others[(c.val+c.name.length)%others.length];
  const pair=[c.suit,decoy].sort().map(s=>SUITS[s].icon+" "+SUITS[s].label).join(" or ");
- return `Tell: ${pair}, value ${Math.max(2,c.val-2)}–${Math.min(11,c.val+2)}`;}
+ return `Tell: ${pair}, value ${tellRange(c,S.forecast)}`;}
+function forecastTxt(){
+ if(S.veiled<0)return "";
+ const c=S.intents[S.veiled];
+ if(S.forecast===0)return `<br>🔮 <b>Mirage Forecast</b>: pay <b>${FORECAST_COSTS[0]} 🪙</b> to narrow the tell ${tellRange(c,0)} → ${tellRange(c,1)}, then <b>${FORECAST_COSTS[1]} 🪙</b> for the exact value.`;
+ if(S.forecast===1)return `<br>🔮 <b>Forecast I paid −${FORECAST_COSTS[0]} 🪙</b>: tell narrowed to ${tellRange(c,1)}. <b>Forecast II −${FORECAST_COSTS[1]} 🪙</b> reveals the exact value.`;
+ return `<br>🔮 <b>Forecast II paid −${FORECAST_COSTS[0]+FORECAST_COSTS[1]} 🪙</b>: veiled value is ${tellRange(c,2)} — only the suit stays hidden.`;}
+function buyForecast(){
+ if(S.over||S.veiled<0){toast("NO VEILED INTENT TO FORECAST");return;}
+ if(S.forecast>=2){toast("🔮 FORECAST MAX — VALUE KNOWN");return;}
+ const cost=FORECAST_COSTS[S.forecast];
+ if(S.coins<cost){toast(`🔮 FORECAST NEEDS ${cost} 🪙`);return;}
+ S.coins-=cost;S.forecast++;S.forecastSpend+=cost;
+ toast(`🔮 MIRAGE FORECAST ${S.forecast===1?"I":"II"} −${cost} 🪙`);
+ render();}
 function commitIntents(){
+ S.forecast=0;S.forecastSpend=0;
  const sul=sultan();const pool=[];
  while(pool.length<5)pool.push(ED.pop()||mkCard("dune",6));
  let chosen;
@@ -284,7 +305,7 @@ function render(){
  const readTxt=S.readLane>=0?`<br>👁 <b>Reads your last ${SUITS[S.lastSuit].icon} ${SUITS[S.lastSuit].label}</b>: +${sul.reads} in ${LANES[S.readLane].name}.`:"";
  const veilTxt=S.veiled>=0?`<br>🪞 <b>${LANES[S.veiled].name} is veiled</b>${sul.glass?` (+${sul.glass} glass)`:""} — ${tellFor(S.intents[S.veiled])}.`:"";
  document.getElementById("intent").innerHTML=
-  `${sul.rule}${veilTxt}${readTxt}<br>Stage <b>1 card per lane</b> — all 3 lanes resolve at once.`;
+  `${sul.rule}${veilTxt}${forecastTxt()}${readTxt}<br>Stage <b>1 card per lane</b> — all 3 lanes resolve at once.`;
  const{rows,combos}=laneMathAll();
  document.getElementById("lanes").innerHTML=rows.map(r=>{
    const intentTag=r.veiled?"🪞 VEILED":(r.i===S.readLane?`👁 READS ${SUITS[S.lastSuit].icon} +${sul.reads}`:"⚔ INTENT");
@@ -308,12 +329,16 @@ function render(){
    "<br>Combo is read across your 3 staged lanes."
    :"3 suits = CARAVAN BOUNTY +7 🪙 · 3 of a suit = TRIPLE MIRAGE +5 · run of 3 = RISING DUNES +3.";
  document.getElementById("ledgerBody").innerHTML=S.ledger.slice(-2).join("<br>")||"The caravan sets out…";
+ const fb=document.getElementById("forecastBtn");
+ if(S.veiled<0){fb.textContent="🔮 FORECAST —";fb.disabled=true;}
+ else if(S.forecast>=2){fb.textContent="🔮 VALUE KNOWN";fb.disabled=true;}
+ else{fb.textContent=`🔮 FORECAST ${S.forecast===0?"I":"II"} −${FORECAST_COSTS[S.forecast]} 🪙`;fb.disabled=S.coins<FORECAST_COSTS[S.forecast];}
  preview(rows,combos);}
 function preview(rows,combos){
  const staged=S.staged.filter(Boolean).length;
  if(staged<3){document.getElementById("preview").innerHTML=
    `<b>${staged}/3 lanes staged.</b> Allocate one card to each lane — a card spent winning Sun Road cannot save Well Trail. `+
-   (S.veiled>=0?`The veiled ${LANES[S.veiled].name} is a gamble: ${tellFor(S.intents[S.veiled])}.`:`All intents face-up: exact math per lane.`);
+   (S.veiled>=0?`The veiled ${LANES[S.veiled].name} is a gamble: ${tellFor(S.intents[S.veiled])}. 🔮 Forecast ${S.forecast}/2${S.forecast<2?` — pay ${FORECAST_COSTS[S.forecast]} 🪙 to narrow it`:" — exact value known"}.`:`All intents face-up: exact math per lane.`);
    return;}
  const known=rows.filter(r=>!r.veiled);
  const w=known.filter(r=>r.margin>0).length,l=known.filter(r=>r.margin<0).length;
@@ -334,7 +359,7 @@ function toast(t){const e=document.getElementById("toast");e.textContent=t;setTi
 function commit(){
  if(S.over)return;
  if(S.staged.some(c=>!c)){toast("STAGE 1 CARD PER LANE");return;}
- const{rows,combos}=laneMathAll();let notes=[],wins=0,losses=0,pay=0;
+ const{rows,combos}=laneMathAll();let notes=S.forecastSpend?[`🔮 Forecast −${S.forecastSpend} 🪙`]:[],wins=0,losses=0,pay=0;
  rows.forEach(r=>{
    const kw=r.card.kw;
    if(r.margin>0){wins++;const p=Math.ceil(r.card.val/2);pay+=p;
@@ -397,17 +422,20 @@ function endGame(won){S.over=true;const ov=document.getElementById("overlay");ov
  <div class="row total"><span>Final score</span><span>${S.coins+(won?70:0)} 🪙</span></div></div></div>
  <p style="margin-top:18px"><button onclick="location.reload()">RIDE AGAIN ▶</button></p>`}
 document.getElementById("commit").onclick=commit;
+document.getElementById("forecastBtn").onclick=buyForecast;
 document.getElementById("clearBtn").onclick=clearStaged;
 addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="6")pick(Math.min(S.hand.length-1,+e.key-1));
  if(e.key==="q")stageInLane(0);if(e.key==="w")stageInLane(1);if(e.key==="e")stageInLane(2);
  if(e.key==="c")clearStaged();
+ if(e.key==="f")buyForecast();
  if(e.key==="Enter")commit()});
 
 /* ---- deterministic screenshot states (?shot=crisis|title|combo|receipt) ---- */
 function shotState(kind){
  // Oasis 4, Vizier of Glass: he commits one intent per lane, veils Dune Pass,
  // and reads your last suit (☀ Sun) for +2 in Well Trail.
- S.oasis=4;S.round=4;S.coins=26;S.you=8;S.sul=6;S.thirst=2;S.handSize=6;S.boons=["Twin Camels"];
+ S.oasis=4;S.round=4;S.coins=23;S.you=8;S.sul=6;S.thirst=2;S.handSize=6;S.boons=["Twin Camels"];
+ S.forecast=1;S.forecastSpend=3; // Mirage Forecast I paid this round: bounty 26 -> 23, veiled tell narrowed 5-9 -> 6-8
  S.lastSuit="sun";S.veiled=1;S.readLane=2;
  S.intents=[mkCard("sun",8),mkCard("dune",7),mkCard("well",6)];
  S.intents[0].name="Noon Tyrant";S.intents[1].name="Sand Viper";S.intents[2].name="Fig Gardener";
@@ -423,8 +451,8 @@ function shotState(kind){
  if(kind==="combo"){ // state AFTER commit() of R4 + draw() refill, not half-committed:
    // R4: 💧9+3 suit=12–8 win (+5 🪙, SIP heal 2), ▲7+2 lane=9 vs veiled ▲7+2 glass=9 draw,
    // ☀10 vs 💧6+3 suit+2 read=11 lose −1 ♥; 3 suits = CARAVAN BOUNTY +7.
-   // Coins 26+5+7=38, Vizier 6−1=5, you 8+2−1=9, thirst unchanged (1 lane lost).
-   S.coins=38;S.sul=5;S.you=9;S.round=5;S.lastSuit="sun";
+   // Coins 23+5+7=35 (Forecast I -3 already paid), Vizier 6−1=5, you 8+2−1=9, thirst unchanged (1 lane lost).
+   S.coins=35;S.sul=5;S.you=9;S.round=5;S.lastSuit="sun";S.forecast=0;S.forecastSpend=0;
    S.lastResult=[`<span class="win">✔ WON 12–8</span> vs ☀8 Noon Tyrant`,
      `DRAW 9–9 vs ▲7 Sand Viper (veiled, +2 glass)`,
      `<span class="lose">✘ LOST 10–11</span> vs 💧6 Fig Gardener (👁 read ☀ +2)`];
@@ -436,7 +464,7 @@ function shotState(kind){
    S.hand[3].name="Rain Caller";S.hand[4].name="Flare Nomad";S.hand[5].name="Moon Thief";
    S.sel=0;
    document.getElementById("toast").textContent="✨ CARAVAN BOUNTY +7 🪙";
-   S.ledger.push("R4 💧9 / ▲7 / ☀10: SUN ROAD 12–8 win +5 🪙, SIP heal 2 ♥, DUNE PASS 9–9 draw vs veiled ▲7, WELL TRAIL 10–11 lose −1 ♥, ✨ CARAVAN BOUNTY +7 🪙");}
+   S.ledger.push("R4 💧9 / ▲7 / ☀10: 🔮 Forecast −3 🪙, SUN ROAD 12–8 win +5 🪙, SIP heal 2 ♥, DUNE PASS 9–9 draw vs veiled ▲7, WELL TRAIL 10–11 lose −1 ♥, ✨ CARAVAN BOUNTY +7 🪙");}
  render();
  if(kind==="title"){const ov=document.getElementById("overlay");ov.classList.remove("hidden");
   const seg=i=>i<3?"🧞 Mirage Sultan":i<5?"🦂 Vizier of Glass":"🌙 Night Sultan";
@@ -447,9 +475,9 @@ function shotState(kind){
      ${i===3?'<div class="here">▼ YOU ARE HERE</div>':""}
      <div class="stop ${i<3?"done":i===3?"now":""} ${boss>=0?"boss":""}">${boss>=0?SULTANS[boss].face:"🌴"}</div>
      <div class="stopname">${i+1}. ${n}</div><div class="seg">${seg(i)}</div></div>`}).join("")}</div>
-  <p>Cross <b>7 named oases</b> against <b>3 different Sultans</b>. Each round he commits <b>one intent per lane</b> — Sun Road, Dune Pass, Well Trail — and you allocate <b>1 card to each lane</b>; all 3 resolve at once and your combo is read <b>across lanes</b>. The Vizier and the Night Sultan <b>veil one lane</b> and <b>read your last suit</b> — but the tell never lies. ☀ &gt; ▲ &gt; 💧 &gt; ☀, 🌙 &gt; ☀. Lose 2+ lanes and thirst rises; full meter = mirage strike <b>−6 ♥</b>.</p>
+  <p>Cross <b>7 named oases</b> against <b>3 different Sultans</b>. Each round he commits <b>one intent per lane</b> — Sun Road, Dune Pass, Well Trail — and you allocate <b>1 card to each lane</b>; all 3 resolve at once and your combo is read <b>across lanes</b>. The Vizier and the Night Sultan <b>veil one lane</b> and <b>read your last suit</b> — but the tell never lies — and <b>🔮 Mirage Forecast</b> lets you pay bounty to narrow it: <b>3 🪙</b> shrinks the value window, <b>4 🪙</b> more pins the exact value. ☀ &gt; ▲ &gt; 💧 &gt; ☀, 🌙 &gt; ☀. Lose 2+ lanes and thirst rises; full meter = mirage strike <b>−6 ♥</b>.</p>
   <div class="sultans">${SULTANS.map(s=>`<div class="sultanCard"><div class="ic">${s.face}</div><b>${s.name}</b><br>${s.oases} — ${s.rule}</div>`).join("")}</div>
-  <p style="margin-top:12px;font-size:15.5px">Win an oasis, draft 1 of 3 boons from a pool of ${BOONS.length}: ${BOONS.map(b=>b.ic+" "+b.name).join(" · ")}. Keys: 1–6 card · Q/W/E stage in lane · C clear · Enter commit.</p>
+  <p style="margin-top:12px;font-size:15.5px">Win an oasis, draft 1 of 3 boons from a pool of ${BOONS.length}: ${BOONS.map(b=>b.ic+" "+b.name).join(" · ")}. Keys: 1–6 card · Q/W/E stage in lane · F forecast · C clear · Enter commit.</p>
   <p style="margin-top:10px"><button onclick="document.getElementById('overlay').classList.add('hidden')">START THE CROSSING ▶</button></p>`;}
  if(kind==="receipt"){const ov=document.getElementById("overlay");ov.classList.remove("hidden");
   ov.innerHTML=`<h1 style="font-size:50px">🏆 THE MIRAGE BREAKS!</h1>
