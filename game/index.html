@@ -107,7 +107,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
   <div class="rival">
     <div class="face">🧞</div>
     <div class="name">THE MIRAGE SULTAN</div>
-    <div class="intent" id="intent">Intent: <b>plays his highest ☀ Sun</b><br>Weakness: 💧 Well cards sip +2</div>
+    <div class="intent" id="intent">Intent: <b>face-up card marked ⚔ INTENT</b></div>
   </div>
 
   <div class="hand" id="enemyHand"></div>
@@ -123,7 +123,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #7a2d5e}
 
   <div class="lanes" id="lanes"></div>
 
-  <div class="ledger" id="ledger"><b>📜 CARAVAN LEDGER</b><br><span id="ledgerBody">R3 ☀9+2 lane beats ▲7 → +9 🪙<br>R2 ▲6 loses to 💧8 → thirst +1<br>R1 💧5+2 sip beats ☀6 → +7 🪙</span></div>
+  <div class="ledger" id="ledger"><b>📜 CARAVAN LEDGER</b><br><span id="ledgerBody">The caravan sets out…</span></div>
 
   <div class="panel">
     <div id="preview"></div>
@@ -159,7 +159,7 @@ const S={oasis:1,round:1,coins:0,you:12,sul:10,thirst:0,thirstMax:3,hand:[],enem
 let D=deck(), ED=deck();
 function draw(){while(S.hand.length<S.handSize)S.hand.push(D.pop()||mkCard("sun",5));
  while(S.enemy.length<4)S.enemy.push(ED.pop()||mkCard("dune",6));
- // Sultan intent: he commits his highest card of his favoured suit — shown face-up, really played.
+ // Sultan intent: he commits his highest card (any suit) — shown face-up, really played.
  S.intent=S.enemy.reduce((a,c)=>c.val>a.val?c:a,S.enemy[0]);}
 function suitBonus(a,b){return SUITS[a.suit].beats===b.suit?3:0}
 function duelMath(card,laneIdx){
@@ -182,6 +182,10 @@ function render(){
   `${i>1?'<div class="trail"></div>':""}<div class="stop ${i<S.oasis?"done":i===S.oasis?"now":""} ${i===7?"mirage":""}">${i===7?"🧞":"🌴"}</div>`).join("");
  document.getElementById("enemyHand").innerHTML=S.enemy.map(c=>
   cardHTML(c,"enemy",c===S.intent?"⚔ INTENT":"")).join("");
+ const weakSuit=Object.keys(SUITS).find(s=>SUITS[s].beats===S.intent.suit);
+ document.getElementById("intent").innerHTML=
+  `Intent: <b>plays ${SUITS[S.intent.suit].icon}${S.intent.val} ${S.intent.name}</b> (his highest card, face-up)<br>`+
+  `Weakness: ${SUITS[weakSuit].icon} ${SUITS[weakSuit].label} beats ${SUITS[S.intent.suit].icon} ${SUITS[S.intent.suit].label} (+3 suit) · ${KW[weakSuit].t}`;
  document.getElementById("playerHand").innerHTML=S.hand.map((c,i)=>
   `<div onclick="pick(${i})">${cardHTML(c,i===S.sel?"sel":"",i===S.sel?"YOUR PLAY":"")}</div>`).join("");
  document.getElementById("lanes").innerHTML=LANES.map((l,i)=>
@@ -257,10 +261,22 @@ function shotState(kind){
  S.intent=S.enemy[0];S.sel=0;S.lane=2;
  S.hand[0].name="Cistern Sage";S.hand[1].name="Sun's Herald";S.hand[2].name="Ember Jackal";S.hand[3].name="Oasis Keeper";S.hand[4].name="Blaze Caravaneer";
  S.enemy[0].name="Noon Tyrant";S.enemy[1].name="Sand Viper";S.enemy[2].name="Fig Gardener";S.enemy[3].name="Flare Nomad";
- S.ledger=["R1 💧5+2 lane 10–6 vs ☀6: win +7 🪙, SIP heal 2 ♥","R2 ▲6 6–11 vs 💧8: lose −4 ♥, thirst +1","R3 ☀9+2 lane 14–7 vs ▲7: win +9 🪙"];
- if(kind==="combo"){S.coins=33;S.sul=3;S.lastSuits=["sun","dune","well"];
+ // Ledger staging mirrors commit() exactly: pay = card value, suit triangle ☀>▲>💧>☀ (+3), lane +2.
+ // R1 💧5+2 lane +3 suit = 10–6 vs ☀6 · R2 ▲6 vs ☀8+3 suit = 6–11 · R3 ☀9+2 lane +3 suit = 14–7 vs ▲7.
+ S.ledger=["R1 💧5+2 lane 10–6 vs ☀6: win +5 🪙, Sultan −3 ♥, SIP heal 2 ♥, Well Trail heal 1 ♥",
+  "R2 ▲6 6–11 vs ☀8: lose −4 ♥, thirst +1",
+  "R3 ☀9+2 lane 14–7 vs ▲7: win +9 🪙, Sultan −5 ♥, SCORCH +3 🪙"];
+ if(kind==="combo"){ // state AFTER commit() of R4 + draw() refill, not half-committed:
+   // 💧9+2 lane +3 suit = 14–11 vs ☀11, margin 3 → pay 9, Sultan 6−3=3, SIP+Well Trail heal 8+3=11,
+   // coins 26+9 win +7 bounty = 42; played cards leave both hands, decks refill, new intent = highest.
+   S.coins=42;S.sul=3;S.you=11;S.round=5;S.lastSuits=["sun","dune","well"];
+   S.hand=[mkCard("sun",10),mkCard("dune",7),mkCard("well",5),mkCard("sun",6),mkCard("dune",9)];
+   S.enemy=[mkCard("dune",8),mkCard("well",7),mkCard("sun",4),mkCard("sun",9)];
+   S.hand[0].name="Sun's Herald";S.hand[1].name="Ember Jackal";S.hand[2].name="Oasis Keeper";S.hand[3].name="Blaze Caravaneer";S.hand[4].name="Salt Wanderer";
+   S.enemy[0].name="Sand Viper";S.enemy[1].name="Fig Gardener";S.enemy[2].name="Flare Nomad";S.enemy[3].name="Solstice King";
+   S.intent=S.enemy[3];S.sel=2;S.lane=2;
    document.getElementById("toast").textContent="🐫 CARAVAN BOUNTY +7 🪙";
-   S.ledger.push("R4 💧9+2 lane 14–11 vs ☀11: win +9 🪙, CARAVAN BOUNTY +7 🪙");}
+   S.ledger.push("R4 💧9+2 lane 14–11 vs ☀11: win +9 🪙, Sultan −3 ♥, SIP heal 2 ♥, Well Trail heal 1 ♥, CARAVAN BOUNTY +7 🪙");}
  render();
  if(kind==="title"){const ov=document.getElementById("overlay");ov.classList.remove("hidden");
   ov.innerHTML=`<h1>7 OASES, 1 MIRAGE</h1><h2>MIRAGE CARAVAN DUEL</h2>
