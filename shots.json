@@ -1,0 +1,6 @@
+[
+  { "name": "1-crisis.jpg", "query": "?shot=crisis&seed=7" },
+  { "name": "2-title-campaign.jpg", "query": "?shot=title&seed=7" },
+  { "name": "3-caravan-bounty.jpg", "query": "?shot=combo&seed=7" },
+  { "name": "4-receipts.jpg", "query": "?shot=receipt&seed=7" }
+]
